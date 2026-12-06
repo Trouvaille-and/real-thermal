@@ -1,0 +1,8 @@
+{
+  "item.real_thermal.thermometer": "温度计",
+  "real_thermal.hint.sample": "对准方块或水面使用，读取温度。",
+  "real_thermal.hint.body": "潜行时使用，测量体温和身边环境。",
+  "real_thermal.sample": "%1$s  %2$s °C",
+  "real_thermal.sample_face": "%1$s  %2$s °C  ·  表面空气  %3$s °C",
+  "real_thermal.body": "体温  %1$s °C  ·  眼前%2$s  %3$s °C"
+}

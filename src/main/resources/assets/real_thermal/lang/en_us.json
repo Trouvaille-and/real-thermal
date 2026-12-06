@@ -1,0 +1,8 @@
+{
+  "item.real_thermal.thermometer": "Thermometer",
+  "real_thermal.hint.sample": "Use on a block or water to take a reading.",
+  "real_thermal.hint.body": "Sneak and use to check your body and surroundings.",
+  "real_thermal.sample": "%1$s  %2$s °C",
+  "real_thermal.sample_face": "%1$s  %2$s °C  ·  Adjacent air  %3$s °C",
+  "real_thermal.body": "Body  %1$s °C  ·  %2$s at eye level  %3$s °C"
+}
