@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="real_thermal"
-version="0.1.0"
+version="0.2.0"
 displayName="REAL · 热与传热"
-description="温度计、营火传热与玩家体温"
+description="传热、密闭空气、测量仪表与玩家体温"
 [[dependencies.real_thermal]]
 modId="neoforge"
 type="required"

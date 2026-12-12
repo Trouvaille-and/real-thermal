@@ -1,8 +1,24 @@
 {
   "item.real_thermal.thermometer": "温度计",
+  "item.real_thermal.barometer": "气压计",
+  "item.real_thermal.gas_tube": "气体检测管",
+  "block.real_thermal.insulation": "保温毡",
   "real_thermal.hint.sample": "对准方块或水面使用，读取温度。",
-  "real_thermal.hint.body": "潜行时使用，测量体温和身边环境。",
+  "real_thermal.hint.body": "潜行时使用，测量体温、体感和空气温度。",
+  "real_thermal.hint.barometer": "右键测量气压。在同一位置重复使用，显示变化趋势。",
+  "real_thermal.hint.gas_tube": "右键测量身边或所指表面附近的空气。",
   "real_thermal.sample": "%1$s  %2$s °C",
   "real_thermal.sample_face": "%1$s  %2$s °C  ·  表面空气  %3$s °C",
-  "real_thermal.body": "体温  %1$s °C  ·  眼前%2$s  %3$s °C"
+  "real_thermal.body": "体温  %1$s °C  ·  体感  %2$s °C  ·  空气  %3$s °C",
+  "real_thermal.sealed": "密闭",
+  "real_thermal.ventilated": "通风",
+  "real_thermal.gas_reading": "O₂ %1$s%%  ·  CO₂ %2$s%%  ·  N₂ %3$s%%  ·  水汽 %4$s g/m³  ·  %5$s",
+  "real_thermal.pressure_reading": "%1$s kPa  ·  %2$s  ·  %3$s",
+  "real_thermal.trend.first": "首次测量",
+  "real_thermal.trend.rising": "上升",
+  "real_thermal.trend.falling": "下降",
+  "real_thermal.trend.steady": "平稳",
+  "real_thermal.stuffy": "空气闷，打开门窗通风。",
+  "real_thermal.debug": "边界条件 %1$s · 空气 %2$s K · O₂ %3$s%% · CO₂ %4$s%% · %5$s kPa · 密闭 %6$s",
+  "item.real_thermal.copper_nugget": "铜粒"
 }

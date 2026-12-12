@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "real_thermal:block/insulation"
+    }
+  }
+}

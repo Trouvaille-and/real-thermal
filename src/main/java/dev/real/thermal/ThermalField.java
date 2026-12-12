@@ -3,17 +3,17 @@ package dev.real.thermal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Sparse temperature rises above the local background. Time is server game time. */
+/** Sparse absolute temperatures in Celsius, with a reference for passive cooling. */
 final class ThermalField {
     static final int PERIOD = 20;
     static final int RADIUS = 4;
     private final int limit;
-    // Oldest update first, including after a save/load cycle.
     private final Map<Long, Cell> cells = new LinkedHashMap<>();
 
-    record Cell(String block, Medium medium, double rise, long tick) {
-        double cooled(long now) {
-            return rise * Math.exp(-Math.max(0L, now - tick) / (20.0 * medium.seconds));
+    record Cell(String block, double temperatureC, double referenceC, double idleSeconds, long tick) {
+        double temperature(long now, double ambient, long holdTicks) {
+            long elapsed = Math.max(0, now - tick - holdTicks);
+            return ambient + (temperatureC - referenceC) * Math.exp(-elapsed / (20 * idleSeconds));
         }
     }
 
@@ -21,38 +21,38 @@ final class ThermalField {
         this.limit = limit;
     }
 
-    static double sourceExcess(int distanceSquared) {
-        if (distanceSquared > RADIUS * RADIUS) return 0;
-        return 80 * (1 - Math.sqrt(distanceSquared) / (RADIUS + 1.0));
+    static double conductance(double a, double b) {
+        return 2 / (1 / a + 1 / b);
+    }
+
+    static double exchangeJ(double a, double b, double capacityA, double capacityB, double conductance) {
+        double equivalentCapacity = 1 / (1 / capacityA + 1 / capacityB);
+        return (a - b) * Math.min(conductance, equivalentCapacity / 6);
     }
 
     static double bodyStep(double previous, double surrounding) {
-        double target = Math.clamp(36.8 + (surrounding - 20) * 0.06, 35.1, 37.6);
+        double target = Math.clamp(36.8 + (surrounding - 20) * 0.06, 34, 40);
         return previous + (target - previous) * -Math.expm1(-1.0 / 36);
     }
 
-    double excess(long pos, String block, long now) {
+    double temperature(long pos, String block, long now, double ambient) {
         Cell cell = cells.get(pos);
-        return cell != null && cell.block.equals(block) ? cell.cooled(now) : 0;
+        if (cell == null || !cell.block.equals(block)) return ambient;
+        if (now <= cell.tick + PERIOD) return cell.temperatureC;
+        return cell.temperature(now, ambient, PERIOD);
     }
 
-    void heat(long pos, String block, Medium medium, double targetRise, long now) {
-        Cell old = cells.get(pos);
-        if (old != null && old.tick == now && old.block.equals(block)) return;
-        // A long gap cools passively. Only the last sampled second has a known heat source.
-        double start = excess(pos, block, now - PERIOD);
-        double rise = start + (targetRise * medium.gain - start) * -Math.expm1(-1 / medium.seconds);
-        put(pos, new Cell(block, medium, rise, now));
-    }
-
-    void put(long pos, Cell cell) {
+    boolean put(long pos, Cell cell) {
         cells.remove(pos);
-        if (cells.size() == limit) cells.remove(cells.keySet().iterator().next());
+        boolean evicted = cells.size() == limit;
+        if (evicted) cells.remove(cells.keySet().iterator().next());
         cells.put(pos, cell);
+        return evicted;
     }
 
     boolean prune(long tick) {
-        return cells.values().removeIf(cell -> cell.cooled(tick) < 0.03);
+        return cells.values().removeIf(cell -> Math.abs(cell.temperature(tick, cell.referenceC, PERIOD)
+                - cell.referenceC) < 0.025);
     }
 
     Map<Long, Cell> cells() {

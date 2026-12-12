@@ -1,8 +1,24 @@
 {
   "item.real_thermal.thermometer": "Thermometer",
+  "item.real_thermal.barometer": "Barometer",
+  "item.real_thermal.gas_tube": "Gas Detection Tube",
+  "block.real_thermal.insulation": "Insulation Felt",
   "real_thermal.hint.sample": "Use on a block or water to take a reading.",
-  "real_thermal.hint.body": "Sneak and use to check your body and surroundings.",
+  "real_thermal.hint.body": "Sneak and use to check body and apparent temperature.",
+  "real_thermal.hint.barometer": "Right-click to read pressure. Repeat at the same spot for the trend.",
+  "real_thermal.hint.gas_tube": "Right-click to measure the air around you or against the chosen surface.",
   "real_thermal.sample": "%1$s  %2$s °C",
   "real_thermal.sample_face": "%1$s  %2$s °C  ·  Adjacent air  %3$s °C",
-  "real_thermal.body": "Body  %1$s °C  ·  %2$s at eye level  %3$s °C"
+  "real_thermal.body": "Body  %1$s °C  ·  Apparent  %2$s °C  ·  Air  %3$s °C",
+  "real_thermal.sealed": "Sealed",
+  "real_thermal.ventilated": "Ventilated",
+  "real_thermal.gas_reading": "O₂ %1$s%%  ·  CO₂ %2$s%%  ·  N₂ %3$s%%  ·  H₂O %4$s g/m³  ·  %5$s",
+  "real_thermal.pressure_reading": "%1$s kPa  ·  %2$s  ·  %3$s",
+  "real_thermal.trend.first": "First reading",
+  "real_thermal.trend.rising": "Rising",
+  "real_thermal.trend.falling": "Falling",
+  "real_thermal.trend.steady": "Steady",
+  "real_thermal.stuffy": "The air feels stuffy. Open a door or vent.",
+  "real_thermal.debug": "Boundary provider %1$s · Air %2$s K · O₂ %3$s%% · CO₂ %4$s%% · %5$s kPa · Sealed %6$s",
+  "item.real_thermal.copper_nugget": "Copper Nugget"
 }
