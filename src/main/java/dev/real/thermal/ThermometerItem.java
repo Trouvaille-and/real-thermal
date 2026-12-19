@@ -81,3 +81,4 @@ public final class ThermometerItem extends Item {
         tooltip.add(Component.translatable("real_thermal.hint.body").withStyle(ChatFormatting.GRAY));
     }
 }
+

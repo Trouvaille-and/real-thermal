@@ -15,4 +15,5 @@ public interface ThermalEnvironmentProvider {
     default double windMetersPerSecond(Level level, BlockPos pos) { return 0; }
     default double cloudFraction(Level level, BlockPos pos) { return 0; }
     default double bodyTemperatureOffsetK(Player player) { return 0; }
+    default double authoritativeBodyTemperatureK(Player player) { return Double.NaN; }
 }

@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="real_thermal"
 version="0.2.0"
 displayName="REAL · 热与传热"
+logoFile="real-icon.png"
 description="传热、密闭空气、测量仪表与玩家体温"
 [[dependencies.real_thermal]]
 modId="neoforge"
@@ -18,3 +19,4 @@ type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
+

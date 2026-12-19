@@ -96,3 +96,4 @@ final class RoomTopology {
         return sealed;
     }
 }
+

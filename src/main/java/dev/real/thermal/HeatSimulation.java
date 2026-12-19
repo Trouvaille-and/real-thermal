@@ -78,10 +78,19 @@ public final class HeatSimulation {
         if (!data.unsupported) inject(level, adjacent, 60);
     }
 
+    private static volatile boolean managed;
+
+    public static void setManaged(boolean enabled) { managed = enabled; }
+
     static void tick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || level.players().isEmpty()) return;
+        if (!managed && event.getLevel() instanceof ServerLevel level && level.getGameTime()%ThermalField.PERIOD==0) {
+            tickManaged(level);
+        }
+    }
+
+    public static void tickManaged(ServerLevel level) {
+        if (level.players().isEmpty() || !level.tickRateManager().runsNormally()) return;
         long now = level.getGameTime();
-        if (now % ThermalField.PERIOD != 0 || !level.tickRateManager().runsNormally()) return;
         ThermalData data = ThermalData.get(level);
         if (data.unsupported) return;
         ThermalProfile profile = profile(level);
@@ -110,7 +119,9 @@ public final class HeatSimulation {
                 }
             }
             player.getPersistentData().putDouble(FEELS_KEY, feels);
-            player.getPersistentData().putDouble(BODY_KEY, ThermalField.bodyStep(body(player), feels));
+            double externalBody = environment == null ? Double.NaN : environment.authoritativeBodyTemperatureK(player);
+            player.getPersistentData().putDouble(BODY_KEY, Double.isFinite(externalBody)
+                    ? externalBody-273.15 : ThermalField.bodyStep(body(player), feels));
             if (!breathes(player)) continue;
             GasState gas = sampleGas(level, eye);
             if (gas.oxygenPercent() < profile.suffocationOxygen) {
@@ -659,3 +670,6 @@ public final class HeatSimulation {
         return surface + (12 - surface) * Math.clamp(-pos.getY() / 64.0, 0, 1);
     }
 }
+
+
+

@@ -53,3 +53,5 @@ public final class ThermalFieldTest {
         if (!passed) throw new AssertionError(description);
     }
 }
+
+

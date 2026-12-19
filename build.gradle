@@ -35,3 +35,4 @@ neoForge {
 }
 
 tasks.named('jar', Jar) { from('README.md') }
+
